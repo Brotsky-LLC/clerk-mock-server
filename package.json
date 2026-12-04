@@ -1,0 +1,33 @@
+{
+  "name": "@brotskyllc/clerk-mock-server",
+  "version": "0.1.0",
+  "description": "An unofficial local stand-in for Clerk's Backend and Frontend APIs, so end-to-end tests sign in without a hosted Clerk instance.",
+  "license": "MIT",
+  "author": "Brotsky, LLC",
+  "type": "module",
+  "bin": {
+    "clerk-mock-server": "src/cli.ts"
+  },
+  "files": ["src", "README.md", "LICENSE"],
+  "keywords": ["clerk", "mock", "e2e", "testing", "playwright", "auth"],
+  "scripts": {
+    "start": "bun src/cli.ts",
+    "fetch-clerk-js": "bun src/clerkJs/fetchClerkJsCli.ts",
+    "self-test": "bun src/selfTest/runSelfTest.ts",
+    "smoke": "bun src/smoke/runBrowserSmoke.ts",
+    "test": "bun test test",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "bun": ">=1.2"
+  },
+  "peerDependencies": {
+    "@clerk/backend": "^2.0.0"
+  },
+  "devDependencies": {
+    "@clerk/backend": "2.33.6",
+    "@types/bun": "^1.2.0",
+    "playwright": "^1.56.0",
+    "typescript": "^5.9.0"
+  }
+}
