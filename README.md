@@ -26,6 +26,18 @@ as they check real ones.
 
 Requires [Bun](https://bun.sh) 1.2 or later.
 
+From npm:
+
+```bash
+bun add -d @brotskyllc/clerk-mock-server
+bunx clerk-mock-fetch-clerk-js          # once: download the pinned clerk-js build
+CLERK_MOCK_CLERK_JS_DIR=.clerk-js bunx clerk-mock-server
+```
+
+Or import it in a test setup: `import { startClerkMock, resolveClerkMockConfig } from "@brotskyllc/clerk-mock-server"`.
+
+From a clone:
+
 ```bash
 bun install
 # once: download the pinned clerk-js build (checked against its npm integrity hash)

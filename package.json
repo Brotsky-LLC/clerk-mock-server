@@ -4,19 +4,55 @@
   "description": "An unofficial local stand-in for Clerk's Backend and Frontend APIs, so end-to-end tests sign in without a hosted Clerk instance.",
   "license": "MIT",
   "author": "Brotsky, LLC",
-  "type": "module",
-  "bin": {
-    "clerk-mock-server": "src/cli.ts"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Brotsky-LLC/clerk-mock-server.git"
   },
-  "files": ["src", "README.md", "LICENSE"],
-  "keywords": ["clerk", "mock", "e2e", "testing", "playwright", "auth"],
+  "homepage": "https://github.com/Brotsky-LLC/clerk-mock-server#readme",
+  "bugs": {
+    "url": "https://github.com/Brotsky-LLC/clerk-mock-server/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "clerk-mock-server": "./dist/cli.js",
+    "clerk-mock-fetch-clerk-js": "./dist/clerkJs/fetchClerkJsCli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "keywords": [
+    "clerk",
+    "mock",
+    "e2e",
+    "testing",
+    "playwright",
+    "auth"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "scripts": {
+    "build": "rm -rf dist && tsup",
     "start": "bun src/cli.ts",
     "fetch-clerk-js": "bun src/clerkJs/fetchClerkJsCli.ts",
     "self-test": "bun src/selfTest/runSelfTest.ts",
     "smoke": "bun src/smoke/runBrowserSmoke.ts",
     "test": "bun test test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "bun run build && bun run test"
   },
   "engines": {
     "bun": ">=1.2"
@@ -28,6 +64,7 @@
     "@clerk/backend": "2.33.6",
     "@types/bun": "^1.2.0",
     "playwright": "^1.56.0",
+    "tsup": "8",
     "typescript": "^5.9.0"
   }
 }
