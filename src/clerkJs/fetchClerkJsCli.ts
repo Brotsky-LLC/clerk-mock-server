@@ -1,3 +1,4 @@
+#!/usr/bin/env bun
 import { resolve } from "node:path";
 import { CLERK_JS_VERSION, fetchClerkJs } from "./fetchClerkJs";
 
