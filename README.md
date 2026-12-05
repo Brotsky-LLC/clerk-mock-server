@@ -1,15 +1,14 @@
-# clerk-mock-server
+# Clerk Mock Server for local end-to-end tests
+
+Clerk Mock Server (`@brotskyllc/clerk-mock-server`) emulates the Clerk frontend and backend routes used by supported Next.js sign-in flows so you can run end-to-end tests against a local server.
+
+[npm package](https://www.npmjs.com/package/@brotskyllc/clerk-mock-server) · [License](./LICENSE)
 
 <p>
   <a href="https://www.prlane.com/"><img src="https://www.prlane.com/brand/prlane/prlane-symbol-dark.png" alt="" height="24" align="absmiddle"> Proudly uses PRLane</a>
   &nbsp;·&nbsp;
   <a href="https://www.brotskydesigns.com/"><img src="https://www.brotskydesigns.com/apple-touch-icon.png" alt="" height="24" align="absmiddle"> By Brotsky, LLC</a>
 </p>
-
-An unofficial, local stand-in for [Clerk](https://clerk.com)'s Backend API and
-Frontend API, so end-to-end tests can sign in without a hosted Clerk
-development instance: no shared test-user pool, no rate limits, no bot
-protection and no network calls to Clerk.
 
 > Not affiliated with or endorsed by Clerk. It emulates the sign-in routes
 > used by Next.js apps with `@clerk/nextjs` 6 and Clerk JS 5. The backend
@@ -130,6 +129,12 @@ bun test                 # Backend API, sign-up, phone numbers and the handshake
 bun run self-test        # the handshake scenarios on their own
 CLERK_MOCK_CLERK_JS_DIR=.clerk-js/dist CHROMIUM_PATH=... bun run smoke   # real clerk-js sign-in UI in Chromium
 ```
+
+## Frequently asked questions
+
+### Is a hosted Clerk instance required for these tests?
+
+The supported sign-in flows run locally with synthetic users. Use the real Clerk SDK in your app and point it to the mock in your test environment. Test Clerk-specific features outside the mock against a Clerk instance.
 
 ## Credits
 
