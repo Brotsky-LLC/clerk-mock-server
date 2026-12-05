@@ -11,9 +11,6 @@
         "tsup": "8",
         "typescript": "^5.9.0",
       },
-      "peerDependencies": {
-        "@clerk/backend": "^2.0.0",
-      },
     },
   },
   "packages": {
