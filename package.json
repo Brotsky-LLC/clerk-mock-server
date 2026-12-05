@@ -1,6 +1,6 @@
 {
   "name": "@brotskyllc/clerk-mock-server",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "An unofficial local stand-in for Clerk's Backend and Frontend APIs, so end-to-end tests sign in without a hosted Clerk instance.",
   "license": "MIT",
   "author": "Brotsky, LLC",
