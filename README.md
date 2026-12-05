@@ -1,5 +1,11 @@
 # clerk-mock-server
 
+<p>
+  <a href="https://www.prlane.com/"><img src="https://www.prlane.com/brand/prlane/prlane-symbol-dark.png" alt="" height="24" align="absmiddle"> Proudly uses PRLane</a>
+  &nbsp;·&nbsp;
+  <a href="https://www.brotskydesigns.com/"><img src="https://www.brotskydesigns.com/apple-touch-icon.png" alt="" height="24" align="absmiddle"> By Brotsky, LLC</a>
+</p>
+
 An unofficial, local stand-in for [Clerk](https://clerk.com)'s Backend API and
 Frontend API, so end-to-end tests can sign in without a hosted Clerk
 development instance: no shared test-user pool, no rate limits, no bot
@@ -11,8 +17,6 @@ protection and no network calls to Clerk.
 >
 > Use the mock in local development and isolated tests with synthetic users
 > and credentials. Keep its server off public networks.
-
-Built for [MyGuardForce](https://www.myguardforce.com) by [Brotsky, LLC](https://www.brotskydesigns.com). Pull requests are managed with [PRLane](https://www.prlane.com).
 
 It answers both halves of Clerk:
 
@@ -27,6 +31,14 @@ It answers both halves of Clerk:
 Session tokens are RS256 JWTs signed by a key made at start-up and published at
 `/v1/jwks`, so `clerkMiddleware`, `auth()` and `verifyToken` check them exactly
 as they check real ones.
+
+## Used by
+
+<p>
+  <a href="https://www.myguardforce.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.myguardforce.com/myguardforce-logo-dark.svg"><img src="https://www.myguardforce.com/myguardforce-logo.png" alt="" height="24" align="absmiddle"></picture> MyGuardForce</a>
+</p>
+
+MyGuardForce uses the original Clerk mock in its end-to-end tests.
 
 ## Run it
 
