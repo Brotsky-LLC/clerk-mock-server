@@ -52,13 +52,11 @@
     "smoke": "bun src/smoke/runBrowserSmoke.ts",
     "test": "bun test test",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "bun run build && bun run test"
+    "prepack": "bun run build",
+    "prepublishOnly": "bun run test"
   },
   "engines": {
     "bun": ">=1.2"
-  },
-  "peerDependencies": {
-    "@clerk/backend": "^2.0.0"
   },
   "devDependencies": {
     "@clerk/backend": "2.33.6",

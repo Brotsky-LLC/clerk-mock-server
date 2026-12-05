@@ -5,8 +5,14 @@ Frontend API, so end-to-end tests can sign in without a hosted Clerk
 development instance: no shared test-user pool, no rate limits, no bot
 protection and no network calls to Clerk.
 
-> Not affiliated with or endorsed by Clerk. It emulates only the routes a
-> typical Next.js + `@clerk/nextjs` app touches during sign-in.
+> Not affiliated with or endorsed by Clerk. It emulates the sign-in routes
+> used by Next.js apps with `@clerk/nextjs` 6 and Clerk JS 5. The backend
+> integration tests use `@clerk/backend` 2.
+>
+> Use the mock in local development and isolated tests with synthetic users
+> and credentials. Keep its server off public networks.
+
+Built for [MyGuardForce](https://www.myguardforce.com) by [Brotsky, LLC](https://www.brotskydesigns.com). Pull requests are managed with [PRLane](https://www.prlane.com).
 
 It answers both halves of Clerk:
 
@@ -31,7 +37,7 @@ From npm:
 ```bash
 bun add -d @brotskyllc/clerk-mock-server
 bunx clerk-mock-fetch-clerk-js          # once: download the pinned clerk-js build
-CLERK_MOCK_CLERK_JS_DIR=.clerk-js bunx clerk-mock-server
+CLERK_MOCK_CLERK_JS_DIR=.clerk-js/dist bunx clerk-mock-server
 ```
 
 Or import it in a test setup: `import { startClerkMock, resolveClerkMockConfig } from "@brotskyllc/clerk-mock-server"`.
@@ -42,7 +48,7 @@ From a clone:
 bun install
 # once: download the pinned clerk-js build (checked against its npm integrity hash)
 bun run fetch-clerk-js
-CLERK_MOCK_CLERK_JS_DIR=.clerk-js bun run start
+CLERK_MOCK_CLERK_JS_DIR=.clerk-js/dist bun run start
 ```
 
 `start` prints the environment your app needs:
@@ -50,7 +56,7 @@ CLERK_MOCK_CLERK_JS_DIR=.clerk-js bun run start
 | Variable | Value | Why |
 | --- | --- | --- |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | `pk_test_...` | Encodes the mock's Frontend API host. |
-| `CLERK_SECRET_KEY` | `sk_test_clerk_mock` | Backend API bearer token. |
+| `CLERK_SECRET_KEY` | `sk_test_clerk_mock` by default | Match `CLERK_MOCK_SECRET_KEY` if you supply a custom test token. |
 | `CLERK_API_URL` | `http://127.0.0.1:4010` | Backend API base URL for `@clerk/nextjs`. |
 | `NEXT_PUBLIC_CLERK_PROXY_URL` | `/__clerk` | clerk-js and the handshake reach the Frontend API through your app. |
 | `NEXT_PUBLIC_CLERK_JS_URL` | `/__clerk/npm/@clerk/clerk-js@5/dist/clerk.browser.js` | Loads clerk-js from the mock instead of Clerk's CDN. |
@@ -110,7 +116,7 @@ example one per CI shard) agree on the id a seeded database stored.
 ```bash
 bun test                 # Backend API, sign-up, phone numbers and the handshake, through @clerk/backend
 bun run self-test        # the handshake scenarios on their own
-CLERK_MOCK_CLERK_JS_DIR=.clerk-js CHROMIUM_PATH=... bun run smoke   # real clerk-js sign-in UI in Chromium
+CLERK_MOCK_CLERK_JS_DIR=.clerk-js/dist CHROMIUM_PATH=... bun run smoke   # real clerk-js sign-in UI in Chromium
 ```
 
 ## Credits
